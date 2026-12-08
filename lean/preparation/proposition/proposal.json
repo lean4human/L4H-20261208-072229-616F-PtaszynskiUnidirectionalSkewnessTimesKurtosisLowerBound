@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For its positive forward rates $k=(k_0,\\ldots,k_{n-1})$, let $R_j=\\sum_{i=0}^{n-1}k_i^{-j}$.",
+      "id": "positive-forward-rates",
+      "lean_fragment": "noncomputable def inverseRatePowerSum {n : ℕ} (j : ℕ) (k : Fin n → ℝ) : ℝ :=\n  ∑ i, ((k i)⁻¹) ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal{S}(k)=\\frac{3R_2^2}{R_1^4}-\\frac{2R_3}{R_1^3},",
+      "id": "normalized-skewness",
+      "lean_fragment": "noncomputable def windingCurrentSkewness {n : ℕ} (k : Fin n → ℝ) : ℝ :=\n  let R := fun j => inverseRatePowerSum j k\n  3 * (R 2) ^ 2 / (R 1) ^ 4 - 2 * R 3 / (R 1) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal{K}(k)=\\frac{15R_2^2}{R_1^4}-\\frac{20R_3}{R_1^3}\n+\\frac{6R_4}{R_1^2R_2}.",
+      "id": "normalized-kurtosis",
+      "lean_fragment": "noncomputable def windingCurrentKurtosis {n : ℕ} (k : Fin n → ℝ) : ℝ :=\n  let R := fun j => inverseRatePowerSum j k\n  15 * (R 2) ^ 2 / (R 1) ^ 4 - 20 * R 3 / (R 1) ^ 3\n    + 6 * R 4 / ((R 1) ^ 2 * R 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E(A)=\\frac{1-10A+22A^2-12A^3}{(1+A)^8},\n\\qquad C=\\inf\\{E(A):A>0\\}.",
+      "id": "exact-endpoint",
+      "lean_fragment": "noncomputable def skewnessTimesKurtosisLowerEndpoint : ℝ :=\n  sInf ((fun A : ℝ => (1 - 10 * A + 22 * A ^ 2 - 12 * A ^ 3) / (1 + A) ^ 8) ''\n    Set.Ioi 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $\\mathcal{S}(k)\\mathcal{K}(k)>C$ for every such $n$ and every strictly positive rate vector $k$.",
+      "id": "strict-finite-cycle-lower-bound",
+      "lean_fragment": "(∀ n : ℕ, 2 ≤ n → ∀ k : Fin n → ℝ, (∀ i, 0 < k i) →\n    skewnessTimesKurtosisLowerEndpoint < windingCurrentSkewness k * windingCurrentKurtosis k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $C$ is the greatest lower bound over all these products as $n$ and $k$ vary.",
+      "id": "greatest-lower-bound-over-sizes",
+      "lean_fragment": "IsGLB {s : ℝ | ∃ n : ℕ, 2 ≤ n ∧ ∃ k : Fin n → ℝ,\n    (∀ i, 0 < k i) ∧ s = windingCurrentSkewness k * windingCurrentKurtosis k}\n    skewnessTimesKurtosisLowerEndpoint",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cc7be67c3c67b9284b2b8fc1f5dc5ea40fdadf57",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact product threshold from Eq. (81), its strictness at every finite cycle and its sharpness across all cycle sizes.",
+      "credit": "Krzysztof Ptaszyński derived the family limit and reported the numerical conjecture in arXiv:2204.08421v4 (2022). TrureTuring's loning proved universal strictness and sharpness in commit 27124ad87dd1be22ce9234a12156c7ccfdadbe19.",
+      "motivation": "The product measures a joint constraint on the two winding-current cumulant ratios of the same positive unidirectional cycle.",
+      "statement": "Consider a finite unidirectional Markov cycle with $n\\ge 2$ states. For its positive forward rates $k=(k_0,\\ldots,k_{n-1})$, let $R_j=\\sum_{i=0}^{n-1}k_i^{-j}$. The normalized winding-current skewness and kurtosis in Eqs. (3) and (4) are\n$$\n\\mathcal{S}(k)=\\frac{3R_2^2}{R_1^4}-\\frac{2R_3}{R_1^3},\n\\qquad\n\\mathcal{K}(k)=\\frac{15R_2^2}{R_1^4}-\\frac{20R_3}{R_1^3}\n+\\frac{6R_4}{R_1^2R_2}.\n$$\nLet\n$$\nE(A)=\\frac{1-10A+22A^2-12A^3}{(1+A)^8},\n\\qquad C=\\inf\\{E(A):A>0\\}.\n$$\nProve that $\\mathcal{S}(k)\\mathcal{K}(k)>C$ for every such $n$ and every strictly positive rate vector $k$. Prove that $C$ is the greatest lower bound over all these products as $n$ and $k$ vary. Equivalently, given the strict bound, show that for every $\\varepsilon>0$ there are an admissible $n$ and $k$ with $C<\\mathcal{S}(k)\\mathcal{K}(k)<C+\\varepsilon$.\n\nSection III E 1 derives $E(A)$ in the limit $n\\to\\infty$ from the family $(ab,b,\\ldots,b)$ with $b>0$ and $a=A/n$. The paper inferred this shape for extremal rate vectors from numerical optimization, with $a$ depending on the objective and the number of states. Equation (80) reports the approximate lower endpoint $-0.054$ at $A\\approx 0.23$. Equation (81) supplies the exact expression used here.",
+      "title": "Sharp lower bound for the product of winding-current skewness and kurtosis in Ptaszyński’s unidirectional cycles"
+    },
+    "zh": {
+      "contribution": "以式 (81) 表达精确下端点，并刻画每个有限循环的严格下界及跨阶的尖锐性。",
+      "credit": "Krzysztof Ptaszyński 在 2022 年的 arXiv:2204.08421v4 给出特定速率族的极限并记载数值猜想。TrureTuring 的 loning 在提交 27124ad87dd1be22ce9234a12156c7ccfdadbe19 证明普适严格界和尖锐性。",
+      "motivation": "乘积刻画同一正速率单向循环的两个绕行电流累积量之比所受的共同约束。",
+      "statement": "考虑有 $n\\ge 2$ 个状态的有限单向马尔可夫循环。对其严格为正的正向速率向量 $k=(k_0,\\ldots,k_{n-1})$，记 $R_j=\\sum_{i=0}^{n-1}k_i^{-j}$。式 (3) 和式 (4) 中归一化的绕行电流偏度与峰度分别为\n$$\n\\mathcal{S}(k)=\\frac{3R_2^2}{R_1^4}-\\frac{2R_3}{R_1^3},\n\\qquad\n\\mathcal{K}(k)=\\frac{15R_2^2}{R_1^4}-\\frac{20R_3}{R_1^3}\n+\\frac{6R_4}{R_1^2R_2}.\n$$\n令\n$$\nE(A)=\\frac{1-10A+22A^2-12A^3}{(1+A)^8},\n\\qquad C=\\inf\\{E(A):A>0\\}.\n$$\n证明对每个这样的 $n$ 及每个严格为正的速率向量 $k$，都有 $\\mathcal{S}(k)\\mathcal{K}(k)>C$。再证明当 $n$ 和 $k$ 共同变化时，$C$ 是所有这些乘积的下确界。在严格下界成立的前提下，后一要求等价于对每个 $\\varepsilon>0$，都存在满足条件的 $n$ 和 $k$，使得 $C<\\mathcal{S}(k)\\mathcal{K}(k)<C+\\varepsilon$。\n\n第 III E 1 节考虑速率族 $(ab,b,\\ldots,b)$，其中 $b>0$，并取 $a=A/n$，由 $n\\to\\infty$ 时的极限得到 $E(A)$。论文根据数值优化推测极值速率向量具有这一形状，其中 $a$ 可随优化对象和状态数变化。式 (80) 给出近似下端点 $-0.054$，对应 $A\\approx 0.23$。此处采用式 (81) 的精确表达式。",
+      "title": "Ptaszyński 单向循环中绕行电流偏度与峰度乘积的尖锐下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-072229-616F-PtaszynskiUnidirectionalSkewnessTimesKurtosisLowerBound",
+  "review_scope": {
+    "boundary_cases": "Repeated rates are allowed. At n = 2, two forward waiting stages complete a winding and one crossing is counted. A finite cycle has strict inequality, while a sequence of growing cycle sizes realizes the endpoint as a limit.",
+    "correspondence": {
+      "conclusion": "The frozen claim is universal strict comparison to C together with IsGLB over the full admissible product set.",
+      "correspondence": "For the family in the paper with a = A/n, the normalized exceptional inverse rate tends to u = 1/(1+A), and the sums of the j-th powers of the other normalized inverse rates tend to zero for j = 2, 3, 4. The resulting product is u⁵(3u−2)(15u²−20u+6) = E(A). The fixed upstream family uses A/(n−1) and has the same limiting moments. The universal bound also covers arbitrary positive rates.",
+      "definitions": "The Appendix gives κ1 = R1, κ2 = R2, κ3 = 2R3 and κ4 = 6R4. Dividing its current cumulants as specified in (3)–(4) gives the Lean definitions. Equation (81) supplies the rational expression whose values for A > 0 define the real infimum.",
+      "hypotheses": "Finite unidirectional cycles of natural size n ≥ 2 and arbitrary positive real forward rates on Fin n, with the same rates in both factors.",
+      "reviewer": "site-review-pudksSYWuTAD9gFw661YTktiwNvRokUYWvN0JR5ubgE",
+      "scope": "This is the exact lower endpoint of the product in the unidirectional inverse-rate model. The upper endpoint, the fixed-size optimizer shape, bidirectional cycles and the other objectives are separate claims.",
+      "source_statement": "Krzysztof Ptaszyński, Bounds on skewness and kurtosis of steady state currents, arXiv:2204.08421v4, §III A item 4 (25), §III E (73), (75), §III E 1 (80)–(81), Fig. 8 and the Appendix."
+    },
+    "dependencies": "ArXiv v4 supplies the winding-current interpretation and rate formulas. Mathlib supplies the finite sum, real infimum and IsGLB. The complete later proof is D5.S3.StatisticalMechanics.UnicyclicSkewnessTimesKurtosisLowerBound.result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8.",
+    "domains": "Fin n indexes n positive real forward rates for every n ≥ 2. Set.Ioi 0 is the positive real scaling domain, and the products are real.",
+    "nonvacuity": "Unit rates at n = 2 realize S = K = 1/4. The exact threshold is finite because its expression changes variables to a polynomial on the unit interval. A = 1/4 gives a negative value, so a minimizer lies in the open interval in the variable u.",
+    "preparer": "site-publication-cc7be67c3c67b9284b2b8fc1f5dc5ea40fdadf57",
+    "reviewer": "site-review-pudksSYWuTAD9gFw661YTktiwNvRokUYWvN0JR5ubgE",
+    "source_sha256": "152855793b224e51e212912597e3703851857517e5b63b9e698a38a0af799662",
+    "target_digest": "76739850ed66bd332c6b78b959c9c7b7b79bf627f73341e3831d520c17358485"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krzysztof Ptaszyński"
+    ],
+    "locator": "arXiv:2204.08421v4. Section III A item 4, p. 3, Eq. (25). Section III E, p. 7, Eq. (75). Section III E 1, p. 8, Eqs. (80)–(81), and Fig. 8 on p. 9. Appendix, pp. 15–16, Eqs. (A.1)–(A.16) and the numerical extremal-rate conjecture.",
+    "path": "README.md",
+    "prior_credit": "Krzysztof Ptaszyński numerically inferred the one-exceptional-rate shape and derived the limiting product expression in Eq. (81) within that family. The TrureTuring proof by loning (commit 27124ad87dd1be22ce9234a12156c7ccfdadbe19) proves the strict finite-cycle inequality for arbitrary positive forward rates and greatest-lower-bound sharpness across all sizes. Its approximating family has exceptional rate A/(n−1) and the same limit as the paper’s A/n family.",
+    "revision": "cc7be67c3c67b9284b2b8fc1f5dc5ea40fdadf57",
+    "sha256": "152855793b224e51e212912597e3703851857517e5b63b9e698a38a0af799662"
+  },
+  "source_digest": "152855793b224e51e212912597e3703851857517e5b63b9e698a38a0af799662",
+  "sources": {
+    "README.md": {
+      "sha256": "152855793b224e51e212912597e3703851857517e5b63b9e698a38a0af799662"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def inverseRatePowerSum {n : ℕ} (j : ℕ) (k : Fin n → ℝ) : ℝ :=\n  ∑ i, ((k i)⁻¹) ^ j\n\nnoncomputable def windingCurrentSkewness {n : ℕ} (k : Fin n → ℝ) : ℝ :=\n  let R := fun j => inverseRatePowerSum j k\n  3 * (R 2) ^ 2 / (R 1) ^ 4 - 2 * R 3 / (R 1) ^ 3\n\nnoncomputable def windingCurrentKurtosis {n : ℕ} (k : Fin n → ℝ) : ℝ :=\n  let R := fun j => inverseRatePowerSum j k\n  15 * (R 2) ^ 2 / (R 1) ^ 4 - 20 * R 3 / (R 1) ^ 3\n    + 6 * R 4 / ((R 1) ^ 2 * R 2)\n\nnoncomputable def skewnessTimesKurtosisLowerEndpoint : ℝ :=\n  sInf ((fun A : ℝ => (1 - 10 * A + 22 * A ^ 2 - 12 * A ^ 3) / (1 + A) ^ 8) ''\n    Set.Ioi 0)\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 2 ≤ n → ∀ k : Fin n → ℝ, (∀ i, 0 < k i) →\n    skewnessTimesKurtosisLowerEndpoint < windingCurrentSkewness k * windingCurrentKurtosis k) ∧\n  IsGLB {s : ℝ | ∃ n : ℕ, 2 ≤ n ∧ ∃ k : Fin n → ℝ,\n    (∀ i, 0 < k i) ∧ s = windingCurrentSkewness k * windingCurrentKurtosis k}\n    skewnessTimesKurtosisLowerEndpoint\n",
+    "state": "preparing",
+    "target_digest": "76739850ed66bd332c6b78b959c9c7b7b79bf627f73341e3831d520c17358485"
+  },
+  "target_id": "proposition"
+}

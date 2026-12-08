@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2 the convention is a two-stage oriented cycle with a single counted forward crossing per winding. Neither zero rates nor sizes below two enter the claim.",
+      "clause": "positive-forward-rates",
+      "conclusion": "The target has the same inverse-rate power sums as the waiting-time cumulants, with factors 2 and 6 at orders 3 and 4 applied in the objective formulas.",
+      "definitions": "The finite sum is taken over the inverse j-th powers of forward jump rates indexed by cycle stage.",
+      "dependencies": "Ptaszyński, arXiv:2204.08421v4, §III E (73), (75) and Appendix (A.1)–(A.10).",
+      "hypotheses": "Each successor rate is strictly positive. Rates may repeat, and the same vector is used in all the sums.",
+      "nonvacuity": "The vector with all rates equal to 1 at n = 2 is admissible and makes R1 and R2 both positive.",
+      "quantifiers": "Each size n at least two carries an arbitrary vector on Fin n. The theorem requires positivity at every coordinate.",
+      "scope_and_credit": "The forward-cycle model and renewal formulas are from Krzysztof Ptaszyński's 2022 paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated positive rates are admissible. At n = 2 with unit rates the ratio is 1/4.",
+      "clause": "normalized-skewness",
+      "conclusion": "This is the S factor in the product.",
+      "definitions": "Equation (3) divides the third winding-current cumulant by the first. With κ1 = R1, κ2 = R2 and κ3 = 2R3, the expression is 3R2²/R1⁴ − 2R3/R1³.",
+      "dependencies": "Equation (3), Appendix (A.1), (A.3), (A.7)–(A.9).",
+      "hypotheses": "The positive rates and n ≥ 2 imply R1 > 0.",
+      "nonvacuity": "The denominator is positive on every admissible rate vector.",
+      "quantifiers": "The identical rate vector occurs in every Rj and in kurtosis.",
+      "scope_and_credit": "The original ratio is Ptaszyński's. Equation (76) treats a separate skewness-only minimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated positive rates are admissible. At n = 2 with unit rates the ratio is 1/4.",
+      "clause": "normalized-kurtosis",
+      "conclusion": "This is the K factor in the product.",
+      "definitions": "Equation (4) divides the fourth winding-current cumulant by the second. Substituting κ1 = R1, κ2 = R2, κ3 = 2R3 and κ4 = 6R4 yields coefficient triple 15, −20, 6 and denominators R1⁴, R1³, R1²R2.",
+      "dependencies": "Equation (4), Appendix (A.2), (A.4), (A.7)–(A.10).",
+      "hypotheses": "The positive rates and n ≥ 2 imply R1 > 0 and R2 > 0.",
+      "nonvacuity": "All denominators are positive on the stated domain.",
+      "quantifiers": "The identical rate vector occurs in every Rj and in skewness.",
+      "scope_and_credit": "The original ratio is Ptaszyński's. Equation (77) treats a separate kurtosis-only lower endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A = 0 is excluded by positive rates. The limiting polynomial on u ∈ [0,1] has endpoint values 0 and 1 and takes a negative value inside, so the minimum underlying C is at positive finite A.",
+      "clause": "exact-endpoint",
+      "conclusion": "The source endpoint is encoded without rounding. With u = 1/(1+A) the product limit is u⁵(3u−2)(15u²−20u+6).",
+      "definitions": "C is the infimum of Eq. (81)'s exact rational expression on its positive scaling domain.",
+      "dependencies": "Ptaszyński §III E 1 (80)–(81) and Appendix (A.11)–(A.14).",
+      "hypotheses": "A > 0 yields a nonzero denominator. The original family has b > 0 and a = A/N.",
+      "nonvacuity": "A = 1/4 gives E(A) = −4096/78125. Continuity on u ∈ [0,1] supplies a finite lower bound and an interior minimizer.",
+      "quantifiers": "A ranges over all strictly positive reals, and the image of that domain defines a single real threshold.",
+      "scope_and_credit": "Ptaszyński derived the limit within the one-exceptional-rate family. The decimal −0.054 is an approximation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal and repeated rates are permitted. Strictness excludes attaining C at a finite admissible n.",
+      "clause": "strict-finite-cycle-lower-bound",
+      "conclusion": "Every finite admissible product strictly exceeds C. The displayed Lean strict order has the same direction as the frozen manuscript.",
+      "definitions": "The product evaluates both prescribed cumulant ratios on the same k and compares with the exact C.",
+      "dependencies": "The lower endpoint in (25) and (81) is read in the unidirectional setting of (75). The strict universal inequality is later established by the pinned TrureTuring result.",
+      "hypotheses": "All forward rates are positive. There is no rate pattern hypothesis.",
+      "nonvacuity": "For n = 2 at unit rates, S = K = 1/4 and the product is 1/16.",
+      "quantifiers": "The claim covers every natural n ≥ 2 and every strictly positive real k on Fin n.",
+      "scope_and_credit": "The parent numerical conjecture is Ptaszyński's. This target takes its unidirectional product lower-endpoint subproblem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sharpness uses arbitrarily large finite n. The claim concerns a lower endpoint over the union of sizes.",
+      "clause": "greatest-lower-bound-over-sizes",
+      "conclusion": "With strictness, IsGLB is equivalent to every positive tolerance admitting a product strictly between C and C + ε.",
+      "definitions": "IsGLB asserts lower-boundedness by the named constant and its maximality among lower bounds.",
+      "dependencies": "Ptaszyński §III E 1 (81) and Fig. 8 give the limiting motivation. The pinned source_limit and greatest_lower_bound establish sharpness for the frozen statement.",
+      "hypotheses": "The rates and cycle-size restrictions are identical to the strict clause.",
+      "nonvacuity": "The product set contains the n = 2 equal-rate example. The approximating family has positive rates and converges to C.",
+      "quantifiers": "The set contains all products as both n ≥ 2 and k vary. IsGLB quantifies over all lower bounds of that set.",
+      "scope_and_credit": "Ptaszyński supplied the numerical conjecture and exact limiting expression. The full lower endpoint proof is credited to loning in TrureTuring commit 27124ad87dd1be22ce9234a12156c7ccfdadbe19.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0d970ee7e1c8ca29f9ff7d47d6ca59c79e6aa9e476da3ec42a27bdd698ff9b1",
+  "repository": "lean4human/L4H-20261208-072229-616F-PtaszynskiUnidirectionalSkewnessTimesKurtosisLowerBound",
+  "reviewer_operation": "site-review-pudksSYWuTAD9gFw661YTktiwNvRokUYWvN0JR5ubgE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese publication reproduce the positive unidirectional model of (75), the ratio conventions of (3)–(4), and the exact endpoint of (81). The Appendix's waiting-time expressions justify the coefficients and denominator powers in both ratios. Equation (25) gives the approximate product interval and (80)–(81) specialize the lower endpoint to the exact expression from the limiting family. The universal strict inequality and IsGLB fix the finite and asymptotic readings of the lower-endpoint subproblem. The author supplies a numerical optimizer conjecture and a family calculation, and the fixed TrureTuring result supplies the universal inequality and sharpness. The byte-identical registered target and formal declaration were independently compiled, including a definitional equality check with the pinned upstream claim.",
+  "source_digest": "152855793b224e51e212912597e3703851857517e5b63b9e698a38a0af799662",
+  "target_id": "proposition"
+}

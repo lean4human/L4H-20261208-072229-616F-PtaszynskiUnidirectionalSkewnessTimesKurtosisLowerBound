@@ -24,6 +24,30 @@
           "value": "这一乘积界同时约束同一循环上的两个电流累积量之比。按照论文的绕行电流模型，若乘积不高于该精确阈值，就可排除正速率有限单向循环。"
         }
       },
+      "review": {
+        "boundary_cases": "Repeated rates are allowed. At n = 2, two forward waiting stages complete a winding and one crossing is counted. A finite cycle has strict inequality, while a sequence of growing cycle sizes realizes the endpoint as a limit.",
+        "correspondence": {
+          "conclusion": "The frozen claim is universal strict comparison to C together with IsGLB over the full admissible product set.",
+          "correspondence": "For the family in the paper with a = A/n, the normalized exceptional inverse rate tends to u = 1/(1+A), and the sums of the j-th powers of the other normalized inverse rates tend to zero for j = 2, 3, 4. The resulting product is u⁵(3u−2)(15u²−20u+6) = E(A). The fixed upstream family uses A/(n−1) and has the same limiting moments. The universal bound also covers arbitrary positive rates.",
+          "definitions": "The Appendix gives κ1 = R1, κ2 = R2, κ3 = 2R3 and κ4 = 6R4. Dividing its current cumulants as specified in (3)–(4) gives the Lean definitions. Equation (81) supplies the rational expression whose values for A > 0 define the real infimum.",
+          "hypotheses": "Finite unidirectional cycles of natural size n ≥ 2 and arbitrary positive real forward rates on Fin n, with the same rates in both factors.",
+          "reviewer": "site-review-pudksSYWuTAD9gFw661YTktiwNvRokUYWvN0JR5ubgE",
+          "scope": "This is the exact lower endpoint of the product in the unidirectional inverse-rate model. The upper endpoint, the fixed-size optimizer shape, bidirectional cycles and the other objectives are separate claims.",
+          "source_statement": "Krzysztof Ptaszyński, Bounds on skewness and kurtosis of steady state currents, arXiv:2204.08421v4, §III A item 4 (25), §III E (73), (75), §III E 1 (80)–(81), Fig. 8 and the Appendix."
+        },
+        "dependencies": "ArXiv v4 supplies the winding-current interpretation and rate formulas. Mathlib supplies the finite sum, real infimum and IsGLB. The complete later proof is D5.S3.StatisticalMechanics.UnicyclicSkewnessTimesKurtosisLowerBound.result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8.",
+        "domains": "Fin n indexes n positive real forward rates for every n ≥ 2. Set.Ioi 0 is the positive real scaling domain, and the products are real.",
+        "evidence": {
+          "audit_sha256": "b542145d7253b34a629eeb7c897caf9124e75d66e293af1dfcfa21f0d4e34776",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b0d970ee7e1c8ca29f9ff7d47d6ca59c79e6aa9e476da3ec42a27bdd698ff9b1"
+        },
+        "nonvacuity": "Unit rates at n = 2 realize S = K = 1/4. The exact threshold is finite because its expression changes variables to a polynomial on the unit interval. A = 1/4 gives a negative value, so a minimizer lies in the open interval in the variable u.",
+        "preparer": "site-publication-cc7be67c3c67b9284b2b8fc1f5dc5ea40fdadf57",
+        "reviewer": "site-review-pudksSYWuTAD9gFw661YTktiwNvRokUYWvN0JR5ubgE",
+        "source_sha256": "152855793b224e51e212912597e3703851857517e5b63b9e698a38a0af799662",
+        "target_digest": "76739850ed66bd332c6b78b959c9c7b7b79bf627f73341e3831d520c17358485"
+      },
       "source": {
         "authors": [
           "Krzysztof Ptaszyński"
@@ -34,7 +58,7 @@
         "revision": "cc7be67c3c67b9284b2b8fc1f5dc5ea40fdadf57",
         "sha256": "152855793b224e51e212912597e3703851857517e5b63b9e698a38a0af799662"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "76739850ed66bd332c6b78b959c9c7b7b79bf627f73341e3831d520c17358485"
     }
   }
