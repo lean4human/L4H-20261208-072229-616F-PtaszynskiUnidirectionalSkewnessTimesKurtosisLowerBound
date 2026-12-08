@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-072229-616F-PtaszynskiUnidirectionalSkewnessTimesKurtosisLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider a finite unidirectional Markov cycle with $n\\ge 2$ states. For its positive forward rates $k=(k_0,\\ldots,k_{n-1})$, let $R_j=\\sum_{i=0}^{n-1}k_i^{-j}$. The normalized winding-current skewness and kurtosis in Eqs. (3) and (4) are\n$$\n\\mathcal{S}(k)=\\frac{3R_2^2}{R_1^4}-\\frac{2R_3}{R_1^3},\n\\qquad\n\\mathcal{K}(k)=\\frac{15R_2^2}{R_1^4}-\\frac{20R_3}{R_1^3}\n+\\frac{6R_4}{R_1^2R_2}.\n$$\nLet\n$$\nE(A)=\\frac{1-10A+22A^2-12A^3}{(1+A)^8},\n\\qquad C=\\inf\\{E(A):A>0\\}.\n$$\nProve that $\\mathcal{S}(k)\\mathcal{K}(k)>C$ for every such $n$ and every strictly positive rate vector $k$. Prove that $C$ is the greatest lower bound over all these products as $n$ and $k$ vary. Equivalently, given the strict bound, show that for every $\\varepsilon>0$ there are an admissible $n$ and $k$ with $C<\\mathcal{S}(k)\\mathcal{K}(k)<C+\\varepsilon$.\n\nSection III E 1 derives $E(A)$ in the limit $n\\to\\infty$ from the family $(ab,b,\\ldots,b)$ with $b>0$ and $a=A/n$. The paper inferred this shape for extremal rate vectors from numerical optimization, with $a$ depending on the objective and the number of states. Equation (80) reports the approximate lower endpoint $-0.054$ at $A\\approx 0.23$. Equation (81) supplies the exact expression used here.",
+          "title": "Sharp lower bound for the product of winding-current skewness and kurtosis in Ptaszyński’s unidirectional cycles",
+          "value": "A single product constrains both current-cumulant ratios evaluated on the same cycle. A product at or below the exact threshold rules out a finite positive unidirectional cycle under the paper’s winding-current model."
+        },
+        "zh": {
+          "statement": "考虑有 $n\\ge 2$ 个状态的有限单向马尔可夫循环。对其严格为正的正向速率向量 $k=(k_0,\\ldots,k_{n-1})$，记 $R_j=\\sum_{i=0}^{n-1}k_i^{-j}$。式 (3) 和式 (4) 中归一化的绕行电流偏度与峰度分别为\n$$\n\\mathcal{S}(k)=\\frac{3R_2^2}{R_1^4}-\\frac{2R_3}{R_1^3},\n\\qquad\n\\mathcal{K}(k)=\\frac{15R_2^2}{R_1^4}-\\frac{20R_3}{R_1^3}\n+\\frac{6R_4}{R_1^2R_2}.\n$$\n令\n$$\nE(A)=\\frac{1-10A+22A^2-12A^3}{(1+A)^8},\n\\qquad C=\\inf\\{E(A):A>0\\}.\n$$\n证明对每个这样的 $n$ 及每个严格为正的速率向量 $k$，都有 $\\mathcal{S}(k)\\mathcal{K}(k)>C$。再证明当 $n$ 和 $k$ 共同变化时，$C$ 是所有这些乘积的下确界。在严格下界成立的前提下，后一要求等价于对每个 $\\varepsilon>0$，都存在满足条件的 $n$ 和 $k$，使得 $C<\\mathcal{S}(k)\\mathcal{K}(k)<C+\\varepsilon$。\n\n第 III E 1 节考虑速率族 $(ab,b,\\ldots,b)$，其中 $b>0$，并取 $a=A/n$，由 $n\\to\\infty$ 时的极限得到 $E(A)$。论文根据数值优化推测极值速率向量具有这一形状，其中 $a$ 可随优化对象和状态数变化。式 (80) 给出近似下端点 $-0.054$，对应 $A\\approx 0.23$。此处采用式 (81) 的精确表达式。",
+          "title": "Ptaszyński 单向循环中绕行电流偏度与峰度乘积的尖锐下界",
+          "value": "这一乘积界同时约束同一循环上的两个电流累积量之比。按照论文的绕行电流模型，若乘积不高于该精确阈值，就可排除正速率有限单向循环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Krzysztof Ptaszyński"
+        ],
+        "locator": "arXiv:2204.08421v4. Section III A item 4, p. 3, Eq. (25). Section III E, p. 7, Eq. (75). Section III E 1, p. 8, Eqs. (80)–(81), and Fig. 8 on p. 9. Appendix, pp. 15–16, Eqs. (A.1)–(A.16) and the numerical extremal-rate conjecture.",
+        "path": "README.md",
+        "prior_credit": "Krzysztof Ptaszyński numerically inferred the one-exceptional-rate shape and derived the limiting product expression in Eq. (81) within that family. The TrureTuring proof by loning (commit 27124ad87dd1be22ce9234a12156c7ccfdadbe19) proves the strict finite-cycle inequality for arbitrary positive forward rates and greatest-lower-bound sharpness across all sizes. Its approximating family has exceptional rate A/(n−1) and the same limit as the paper’s A/n family.",
+        "revision": "cc7be67c3c67b9284b2b8fc1f5dc5ea40fdadf57",
+        "sha256": "152855793b224e51e212912597e3703851857517e5b63b9e698a38a0af799662"
+      },
+      "state": "preparing",
+      "target_digest": "76739850ed66bd332c6b78b959c9c7b7b79bf627f73341e3831d520c17358485"
+    }
+  }
 }
